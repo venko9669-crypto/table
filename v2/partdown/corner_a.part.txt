@@ -2,17 +2,17 @@ partdown 2
 part "Rail seat A" {
   material "PETG"
   color "#e2703a"
-  made by print(walls: 4, infill: 50)
+  made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
   param leg_d: length = 15 "Leg diameter"
   param rail_d: length = 10 "Rail diameter"
   param wall: length = 2.2 "Wall around the leg"
   param mouth: length = 9.2 "Mouth that the rail snaps through"
-  param stop: length = 14.0293 "Leg end to rail axis"
+  param stop: length = 14.137 "Leg end to rail axis"
   param grip_len: length = 32 "Depth of the leg socket"
   // why: the leg's axis passes through the rail's axis, so load never twists the rail
-  frame leg_line = place(origin: [0, 0, 0], z: [-0.6947, -0.452, -0.5595], x: [0, 1, 0])
+  frame leg_line = place(origin: [0, 0, 0], z: [-0.6996, -0.481, -0.5284], x: [0, 1, 0])
 
   // The cradle that the rail drops into
   sketch cradle_plan on xz { round_back = circle(d: rail_d + 7) }
@@ -28,7 +28,7 @@ part "Rail seat A" {
     rail_way = rail_shape + entry
   }
   rail_seat = cut(rail_plan)
-  frame leg_mouth = place(origin: [-31.977, -20.8045, -25.7553], z: [-0.6947, -0.452, -0.5595], x: [0, 1, 0])
+  frame leg_mouth = place(origin: [-32.2772, -22.1941, -24.3768], z: [-0.6996, -0.481, -0.5284], x: [0, 1, 0])
   sketch bore_plan on leg_mouth { inside = circle(d: leg_d + 0.3) }
   leg_bore = cut(bore_plan, depth: grip_len)
   frame print_bed = place(origin: [0, 0, 2.6], z: [0, 0, 1])

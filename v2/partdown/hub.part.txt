@@ -11,15 +11,15 @@ part "Hub" {
   param step: length = 3.5 "Each bolt off the middle, so the two cross"
   // Each leg swings flat against its own side of this block
   sketch plan on xy(-half_tall) {
-    sides = polygon([[-20.165, 1.4353], [-1.0863, -15.2615], [20.165, -1.4353], [1.0863, 15.2615]])
+    sides = polygon([[-19.445, 1.4353], [-1.1513, -15.5975], [19.445, -1.4353], [1.1513, 15.5975]])
     trim = rect(25, 60, corner: 4, turn: 0 deg)
     outline = sides & trim
   }
   block = extrude(plan, tall)
   rims = chamfer(edges(block.top + block.bottom, block.sides), 1)
   // Two long bolts, one above the other
-  frame bolt_a = place(origin: [-21.8138, 33.5284, 3.5], z: [-0.5453, 0.8382, 0])
-  frame bolt_b = place(origin: [-26.3428, -30.1008, -3.5], z: [-0.6586, -0.7525, 0])
+  frame bolt_a = place(origin: [-22.6636, 32.96, 3.5], z: [-0.5666, 0.824, 0])
+  frame bolt_b = place(origin: [-27.2573, -29.2752, -3.5], z: [-0.6814, -0.7319, 0])
   hole_a = hole(bolt_a, at: [0, 0], d: bolt_d, depth: 90)
   hole_b = hole(bolt_b, at: [0, 0], d: bolt_d, depth: 90)
   frame print_bed = place(block.bottom, at: [0, 0])

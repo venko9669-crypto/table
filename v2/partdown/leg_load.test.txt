@@ -14,15 +14,15 @@
   "mark": 3637985209,
   "figuresMark": 459965472,
   "yieldWhenRun": 145,
-  "others": "dybfiqj2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m a1hu2 036yy 0 0 18.8 3.9 -26.7 -2.7,s08n2,skaq5,sui57,t3b50 aasai 84lzu 0.0788 36600000 224.6 -157.2 -20 106.2,talwn,yar7p,yn7b3 8hra0 ri4hc 0.0214 96900 0 2.9 -20 -2,yvlsk,z1rmq",
+  "others": "d6dlmd32166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m l423u ut2t1 0 0 24.4 16.2 -26.7 -3.4,s08n2,skaq5,so56d,sui57,t3b50 3zdb2 fzf5r 0.0785 37500000 211.9 -143.2 -20 89.1,talwn,yar7p,yn7b3 ovkgr ri4hc 0.0215 98800 0 3 -20 -1.8,yvlsk,z1rmq",
   "touchedWhenRun": [0.5,0,0]
  },
  "partBox": [
-  [-7.5,-7.5,-325],
-  [7.5,7.5,325]
+  [-7.5,-7.5,-345],
+  [7.5,7.5,305]
  ],
- "partUp": [-0.829,0,0.56],
- "down": [0.83,0,-0.56],
+ "partUp": [-0.849,0,0.528],
+ "down": [0.85,0,-0.53],
  "clamps": [
   {
    "name": "Pivot bolt",
@@ -36,19 +36,19 @@
   {
    "name": "Floor",
    "faces": [
-    "body flat [0,0,-1] from [-7.5,-7.5,-325] to [7.5,7.5,-325] 0t7z-lpm3-28-@rkz7"
+    "body flat [0,0,-1] from [-7.5,-7.5,-345] to [7.5,7.5,-345] 0t7z-lpm3-28-@rkz7"
    ],
-   "through": [0,0,-375.84],
-   "newtons": [-25,0,16.88],
+   "through": [0,0,-437.93],
+   "newtons": [-25.61,0,15.94],
    "supports": false
   },
   {
    "name": "Tabletop",
    "faces": [
-    "body flat [0,0,1] from [-7.5,-7.5,325] to [7.5,7.5,325] 0t7z-lpm3-28-@c1ly"
+    "body flat [0,0,1] from [-7.5,-7.5,305] to [7.5,7.5,305] 0t7z-lpm3-28-@c1ly"
    ],
-   "through": [0,0,339.03],
-   "newtons": [-27.72,0,-94.96],
+   "through": [0,0,319.14],
+   "newtons": [-35.14,0,-113.57],
    "supports": false
   }
  ]

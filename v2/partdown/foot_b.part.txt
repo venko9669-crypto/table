@@ -2,20 +2,20 @@ partdown 2
 part "Foot B" {
   material "PETG"
   color "#e2703a"
-  made by print(walls: 4, infill: 30)
+  made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
   param leg_d: length = 15 "Leg diameter"
   param wall: length = 2.2 "Wall around the leg"
-  param reach: length = 29.4998 "Leg end to floor, along the leg"
+  param reach: length = 67.5475 "Leg end to floor, along the leg"
   param grip_len: length = 28 "Depth of the leg socket"
   // Runs on along the leg's own line, so it folds into the bundle and still widens the stance
-  frame leg_line = place(origin: [4.9318, -4.3161, -4.5878], z: [-0.6165, 0.5395, 0.5735], x: [0, 1, 0])
+  frame leg_line = place(origin: [4.9133, -4.5746, -4.3512], z: [-0.6142, 0.5718, 0.5439], x: [0, 1, 0])
   sketch body_plan on leg_line { outside = circle(d: leg_d + 0.3 + 2 * wall) }
   body = extrude(body_plan, reach + grip_len + 8)
   // A flat sole that lies on the floor
   sole = cut(below: xy)
-  frame leg_mouth = place(origin: [-35.4474, 31.0219, 32.9751], z: [-0.6165, 0.5395, 0.5735], x: [0, 1, 0])
+  frame leg_mouth = place(origin: [-58.6815, 54.6367, 51.9677], z: [-0.6142, 0.5718, 0.5439], x: [0, 1, 0])
   sketch bore_plan on leg_mouth { inside = circle(d: leg_d + 0.3) }
   leg_bore = cut(bore_plan, depth: grip_len)
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])

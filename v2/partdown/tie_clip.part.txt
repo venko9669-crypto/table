@@ -8,7 +8,7 @@ part "Tie clip" {
   param rail_d: length = 10 "Rail diameter"
   param lip: length = 9.2 "Mouth that the slat snaps through"
   param pin_d: length = 4 "Pin through the slat"
-  // Glued to the rail right beside a leg seat, so the leg can't spread along the rail
+  // Pinned and glued to the rail right beside a leg seat, so the leg can't spread along the rail
   sketch plan on xy(-8) { outline = rect(14, 20, corner: 3) }
   block = extrude(plan, 21.5)
   sketch rail_plan on xz { rail_shape = circle(d: rail_d + 0.3) }
@@ -27,6 +27,9 @@ part "Tie clip" {
     pin_slot = pin_bed + pin_way
   }
   pin_notch = cut(pin_plan)
+  // A steel pin locks this clip to the rail, so the leg joint doesn't rely on glue
+  sketch lock_plan on yz { lock = circle(d: 4) }
+  lock_hole = cut(lock_plan)
   foot_edge = chamfer(edges(block.bottom, block.sides), 0.6)
   frame print_bed = place(block.bottom, at: [0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

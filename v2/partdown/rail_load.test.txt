@@ -14,7 +14,7 @@
   "mark": 3637985209,
   "figuresMark": 459965472,
   "yieldWhenRun": 145,
-  "others": "dybfiqj2166136261:597sg nusfc gk9ba 0.0225 166000 262 -224.6 0 -17.1,99d1w,agxl3 mck64 jgcwa 0.0195 136000 263.5 -224.6 0 -15.7,ezkw0,gzcab,li5lr,ow00m,s08n2,skaq5,sui57,t3b50,talwn,yar7p,yn7b3,yvlsk,z1rmq"
+  "others": "d6dlmd32166136261:597sg s4gax crrsr 0.0223 165000 251.6 -211.9 0 -16.4,99d1w,agxl3 0ff53 yg1n9 0.0195 137000 253.1 -211.9 0 -15.1,ezkw0,gzcab,li5lr,ow00m,s08n2,skaq5,so56d,sui57,t3b50,talwn,yar7p,yn7b3,yvlsk,z1rmq"
  },
  "partBox": [
   [-5,-258,-5],
@@ -26,7 +26,7 @@
   {
    "name": "Between the legs",
    "faces": [
-    "body convex [0,-1,0] from [-5,-258,-5] to [5,258,5] 0t7z-lpm3-313-@w6ot"
+    "body convex [0,-1,0] from [-5,-258,-5] to [5,258,5] 0t7z-lpm3-312-@w6ot"
    ],
    "between": {
     "y": [-170,170]
@@ -37,7 +37,7 @@
   {
    "name": "End slat",
    "faces": [
-    "body convex [0,-1,0] from [-5,-258,-5] to [5,258,5] 0t7z-lpm3-313-@w6ot"
+    "body convex [0,-1,0] from [-5,-258,-5] to [5,258,5] 0t7z-lpm3-312-@w6ot"
    ],
    "spot": [0,250,5],
    "newtons": [0,0,-39.2266]

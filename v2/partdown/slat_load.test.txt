@@ -13,7 +13,7 @@
   "mark": 3637985209,
   "figuresMark": 459965472,
   "yieldWhenRun": 145,
-  "others": "dybfiqj2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m,s08n2,skaq5,sui57,t3b50 1w1yu 30jqb 0.0788 101000 224.6 0.1 30 -10,talwn,yar7p,yn7b3,yvlsk,z1rmq",
+  "others": "d6dlmd32166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m,s08n2,skaq5,so56d,sui57,t3b50 3a6gv skw7c 0.0785 102000 211.9 0 30 -10,talwn,yar7p,yn7b3,yvlsk,z1rmq",
   "touchedWhenRun": [0,1,1]
  },
  "partBox": [
@@ -39,7 +39,7 @@
    "faces": [
     "body convex [1,0,0] from [-350,-5,-5] to [350,5,5] 0t7z-lpm3-313-@w6ot"
    ],
-   "spot": [-224.62,0,-4.95],
+   "spot": [-211.93,0.01,-4.94],
    "newtons": [0,0,19.6],
    "supports": false
   },
@@ -48,7 +48,7 @@
    "faces": [
     "body convex [1,0,0] from [-350,-5,-5] to [350,5,5] 0t7z-lpm3-313-@w6ot"
    ],
-   "spot": [224.62,0.01,-4.91],
+   "spot": [211.93,0.01,-4.92],
    "newtons": [0,0,19.6],
    "supports": false
   }

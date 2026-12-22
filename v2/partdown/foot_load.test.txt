@@ -1,0 +1,41 @@
+{
+ "title": "Foot, uneven ground",
+ "format": "2.118",
+ "target": 2,
+ "body": "feet_a[0]",
+ "dependsOn": [
+  "legs"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d6dlmd32166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m srex3 au642 0.446 228000000 26.4 317.7 194.2 217.1,s08n2,skaq5,so56d,sui57,t3b50,talwn,yar7p,yn7b3,yvlsk,z1rmq",
+  "touchedWhenRun": [1,0]
+ },
+ "partBox": [
+  [-12.63,-12.34,0],
+  [91.64,66.8,72.25]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 28800,
+ "clamps": [
+  {
+   "name": "Leg",
+   "faces": [
+    "leg_bore hole [-0.7,-0.48,-0.53] from [59.55,38,42.61] to [90.07,64.88,70.38] 0t7z-lpm3-159-@kuy5",
+    "leg_bore flat [0.7,0.48,0.53] from [59.55,38,42.61] to [70.48,51.41,55.59] 0t7z-lpm3-105-@dfk2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Floor",
+   "faces": [
+    "sole flat [0,0,-1] from [-12.58,-12.34,0] to [16.33,13.32,0] 0t7z-lpm3-63-@igzq"
+   ],
+   "newtons": [0,0,60.3],
+   "supports": false
+  }
+ ]
+}

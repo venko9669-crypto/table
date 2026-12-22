@@ -1,0 +1,11 @@
+partdown 2
+part "Clip pin" {
+  material "304 stainless"
+  bought
+  color "#9aa0a6"
+  designation "ISO 2338 4 x 14"
+  // Runs through a tie clip and the rail
+  sketch disc on yz(-7) { outline = circle(d: 4) }
+  pin = extrude(disc, 14)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -3,8 +3,9 @@ from math import *
 from geo import solve,legs
 from roll import wind
 P=os.path.realpath('root/project')
-E,DZ,AT,FT,Y=20.0,3.5,16,40,170
-a,zc,Rt,X=solve(E,Y,FT,DZ,400,325,AT); G=legs(E,X,Y,zc,DZ)
+E,DZ,AT,FT,Y=20.0,3.5,16,80,170
+LT,LB=305,345   # pivot to top end, pivot to bottom end of the leg tube
+a,zc,Rt,X=solve(E,Y,FT,DZ,400,LT,AT); G=legs(E,X,Y,zc,DZ)
 f=lambda v:('%.4f'%v).rstrip('0').rstrip('.') if abs(v)>5e-5 else '0'
 V=lambda p:'['+', '.join(f(c) for c in p)+']'
 def w(n,t): open(f'{P}/{n}.txt','w').write('partdown 2\n'+t.strip()+'\n')
@@ -58,13 +59,19 @@ part "Tie slat" {{
 open(f'{P}/rail.part.txt','w').write(f'''partdown 2
 part "Rail" {{
   {AL.replace("  bought"+chr(10),"")}  color "#8b929b"
-  made by saw
+  made by saw then drill
   param len: length = 516 "Length"
   param od: length = 10 "Outside diameter"
   param wall: length = 1 "Tube wall"
   // Cut from one of the spare slat tubes
   sketch ring on xz {{ tube = circle(d: od) - circle(d: od - 2 * wall) }}
   body = extrude(ring, len, both: true)
+  // why: sideways through the middle of its height, where bending barely stresses the tube
+  sketch pins on yz {{
+    near_hole = circle(d: 4, center: [190, 0])
+    far_hole = circle(d: 4, center: [-190, 0])
+  }}
+  pin_holes = cut(pins)
 {BASE}}}
 ''')
 w('pin.part',f'''part "Locating pin" {{
@@ -77,6 +84,15 @@ w('pin.part',f'''part "Locating pin" {{
   pin = extrude(disc, 18)
   tips = chamfer(edges(pin.start + pin.end), 0.5)
 {BASE}}}''')
+w('lock_pin.part',f'''part "Clip pin" {{
+  material "304 stainless"
+  bought
+  color "#9aa0a6"
+  designation "ISO 2338 4 x 14"
+  // Runs through a tie clip and the rail
+  sketch disc on yz(-7) {{ outline = circle(d: 4) }}
+  pin = extrude(disc, 14)
+{BASE}}}''')
 w('leg.part',f'''part "Leg" {{
   material "6063-T5" (density: 2700 kg/m3, modulus: 69 GPa, yield: 145 MPa)
   color "#6f7780"
@@ -86,9 +102,10 @@ w('leg.part',f'''part "Leg" {{
   // rough: the tube's wall is a guess, so measure yours
   param wall: length = 1.5 "Tube wall"
   // The thick tube, uncut
-  sketch ring on xy {{ tube = circle(d: od) - circle(d: od - 2 * wall) }}
-  body = extrude(ring, len, both: true)
-  // The pivot, straight through the middle
+  param up: length = {LT} "Pivot to the top end"
+  sketch ring on xy(up - len) {{ tube = circle(d: od) - circle(d: od - 2 * wall) }}
+  body = extrude(ring, len)
+  // why: above the middle, so the feet stand wider than the rails and the table is harder to tip
   sketch pivot on xz {{ dot = circle(d: 5.2) }}
   pivot_hole = cut(pivot)
 {BASE}}}''')
@@ -222,7 +239,7 @@ w('tie_clip.part',f'''part "Tie clip" {{
   param rail_d: length = 10 "Rail diameter"
   param lip: length = 9.2 "Mouth that the slat snaps through"
   param pin_d: length = 4 "Pin through the slat"
-  // Glued to the rail right beside a leg seat, so the leg can't spread along the rail
+  // Pinned and glued to the rail right beside a leg seat, so the leg can't spread along the rail
   sketch plan on xy(-8) {{ outline = rect(14, 20, corner: 3) }}
   block = extrude(plan, 21.5)
   sketch rail_plan on xz {{ rail_shape = circle(d: rail_d + 0.3) }}
@@ -241,14 +258,17 @@ w('tie_clip.part',f'''part "Tie clip" {{
     pin_slot = pin_bed + pin_way
   }}
   pin_notch = cut(pin_plan)
+  // A steel pin locks this clip to the rail, so the leg joint doesn't rely on glue
+  sketch lock_plan on yz {{ lock = circle(d: 4) }}
+  lock_hole = cut(lock_plan)
   foot_edge = chamfer(edges(block.bottom, block.sides), 0.6)
   frame print_bed = place(block.bottom, at: [0, 0])
 {BASE}}}''')
 def leg_dir(g): return [-c for c in g['v']]
 for nm,g,lab in(('corner_a',G[0],'A'),('corner_b',G[1],'B')):
-    d=leg_dir(g); at=g['lt']-325
+    d=leg_dir(g); at=g['lt']-LT
     w(f'{nm}.part',f'''part "Rail seat {lab}" {{
-  {PR%50}
+  {PR%100}
   param leg_d: length = 15 "Leg diameter"
   param rail_d: length = 10 "Rail diameter"
   param wall: length = 2.2 "Wall around the leg"
@@ -278,9 +298,9 @@ for nm,g,lab in(('corner_a',G[0],'A'),('corner_b',G[1],'B')):
   frame print_bed = place(origin: [0, 0, 2.6], z: [0, 0, 1])
 {BASE}}}''')
 for nm,g,lab in(('foot_a',G[0],'A'),('foot_b',G[1],'B')):
-    v=g['v']; d=leg_dir(g); ex=g['lf']-325
+    v=g['v']; d=leg_dir(g); ex=g['lf']-LB
     w(f'{nm}.part',f'''part "Foot {lab}" {{
-  {PR%30}
+  {PR%100}
   param leg_d: length = 15 "Leg diameter"
   param wall: length = 2.2 "Wall around the leg"
   param reach: length = {f(ex)} "Leg end to floor, along the leg"
@@ -323,10 +343,10 @@ w('hub.part',f'''part "Hub" {{
   frame print_bed = place(block.bottom, at: [0, 0])
 {BASE}}}''')
 w('bolt.part',f'''part "Pivot bolt" {{
-  material "304 stainless"
+  material "Stainless A2-70" (density: 8000 kg/m3, modulus: 193 GPa, yield: 450 MPa)
   bought
   color "#9aa0a6"
-  designation "ISO 7380 M5 x 60"
+  designation "ISO 7380 M5 x 60 A2-70"
   param grip: length = {2*(E+7.5)} "Between head and nut"
   // The bolt's middle is at the origin
   sketch shank_plan on xy({-(E+7.5)-5}) {{ shank_shape = circle(d: 5) }}

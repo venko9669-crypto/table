@@ -15,7 +15,7 @@ D,pts,angs=best[0],best[1],best[2]
 C5=(P0:=[g['P'] for g in G])
 mid=((P0[0][0]+P0[1][0])/2,(P0[0][1]+P0[1][1])/2); L=hypot(*mid); u=(mid[0]/L,mid[1]/L)
 H=max(-min(p[1] for p in pts),0)+7.5
-SH=14
+SH=52
 B=M((0,0,H),(0,1,0),(0,0,1),(1,0,0)) # bundle (x,y,z)->world (z,x,y)
 B=np.array([[0,0,1,SH],[1,0,0,0],[0,1,0,H],[0,0,0,1]],float)
 items=[]  # name part open packed
@@ -43,7 +43,7 @@ for i,g in enumerate(G):
     add(f'leg{i+1}','leg',o,k)
     inv=np.linalg.inv(o)
     t='ab'[i%2]; rot=RZ if i in(2,3) else np.eye(4)
-    top=(224.6203956716542*(1 if i in(0,3) else -1),Y*(1 if i<2 else -1),400)
+    top=(X*(1 if i in(0,3) else -1),Y*(1 if i<2 else -1),400)
     c=T(*top)@rot; add(f'seat{i+1}','corner_'+t,c,k@inv@c)
     F=T(*g['F'])@rot; add(f'foot{i+1}','foot_'+t,F,k@inv@F)
 hub=T(0,0,zc); add('hub','hub',hub,B)
@@ -57,7 +57,7 @@ for q,sx in enumerate((1,-1)):
     add(f'rail{q+1}','rail',o,k)
     for h,yy in enumerate((250,-250)): add(f'clip{2*q+h+1}','clip',o@T(0,yy,0)@(RZ if h else np.eye(4)),k@T(0,yy,0)@(RZ if h else np.eye(4)))
 
-    for h,yy in enumerate((190,-190)): add(f'tclip{2*q+h+1}','tie_clip',o@T(0,yy,0),k@T(0,yy,0))
+    for h,yy in enumerate((190,-190)): (add(f'tclip{2*q+h+1}','tie_clip',o@T(0,yy,0),k@T(0,yy,0)),add(f'lock{2*q+h+1}','lock_pin',o@T(0,yy,0),k@T(0,yy,0)))
 pl=lambda m:f'place(origin: {V(m[:3,3])}, z: {V6(m[:3,2])}, x: {V6(m[:3,0])})'
 def V6(v): return '['+', '.join(('%.7f'%c).rstrip('0').rstrip('.') if abs(c)>1e-7 else '0' for c in v)+']'
 def pl2(a,b):
@@ -67,7 +67,7 @@ def pl2(a,b):
 from collections import defaultdict
 by=defaultdict(list)
 for it in items: by[it[1]].append(it)
-names=dict(slat='slats',slat_tie='tie_slats',link='links',end_cap='caps',leg='legs',corner_a='seats_a',corner_b='seats_b',foot_a='feet_a',foot_b='feet_b',hub='hub',bolt='bolts',nut='nuts',rail='rails',clip='clips',tie_clip='tie_clips',pin='pins')
+names=dict(slat='slats',slat_tie='tie_slats',link='links',end_cap='caps',leg='legs',corner_a='seats_a',corner_b='seats_b',foot_a='feet_a',foot_b='feet_b',hub='hub',bolt='bolts',nut='nuts',rail='rails',clip='clips',tie_clip='tie_clips',lock_pin='clip_pins',pin='pins')
 def write(fn,state,title):
     out=f'partdown 2\nassembly "{title}" {{\n'
     if state is None: out+='  param packed: count = 0 in 0..1 "Rolled up: 0 no, 1 yes"\n'

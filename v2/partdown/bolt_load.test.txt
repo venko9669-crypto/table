@@ -7,11 +7,13 @@
   "legs",
   "hub"
  ],
- "partMaterial": "304 stainless",
+ "partMaterial": "Stainless A2-70",
  "partMade": {
   "formedBy": "Bought",
   "mark": 3637985209,
-  "others": "dybfiqj2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m 5m3rs pus1u 0.446 71300000 20.3 0 -3.6 0,s08n2,skaq5,sui57,t3b50,talwn,yar7p,yn7b3 g63pz 7nzni 0.0214 50100 0 0 -3.5 0,yvlsk,z1rmq",
+  "figuresMark": 2606443627,
+  "yieldWhenRun": 450,
+  "others": "d6dlmd32166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m 0aqrc pus1u 0.446 59600000 26.4 0 -14.3 0,s08n2,skaq5,so56d,sui57,t3b50,talwn,yar7p,yn7b3 aqz7w bw9j8 0.0215 51900 0 0 -3.5 0,yvlsk,z1rmq",
   "touchedWhenRun": [1,1,1]
  },
  "partBox": [
@@ -20,13 +22,6 @@
  ],
  "partUp": [0,1,0],
  "down": [0,0,0],
- "material": {
-  "name": "Stainless A2-70",
-  "E_MPa": 193000,
-  "poisson": 0.29,
-  "yield_MPa": 450,
-  "density": 0.008
- },
  "allowances": [
   {
    "name": "at the thread root",
@@ -51,7 +46,7 @@
     "shank convex [0,0,1] from [-2.5,-2.5,-32.5] to [2.5,2.5,27.5] 0t7z-lpm3-314-@w6qx"
    ],
    "spot": [2.5,0,20],
-   "newtons": [94.2,0,0],
+   "newtons": [115,0,0],
    "supports": false
   },
   {
@@ -60,7 +55,7 @@
     "shank convex [0,0,1] from [-2.5,-2.5,-32.5] to [2.5,2.5,27.5] 0t7z-lpm3-314-@w6qx"
    ],
    "spot": [-2.5,0,-20],
-   "newtons": [-94.2,0,0],
+   "newtons": [-115,0,0],
    "supports": false
   }
  ]

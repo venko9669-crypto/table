@@ -6,7 +6,7 @@ part "Tie slat" {
   param len: length = 700 "Length"
   param od: length = 10 "Outside diameter"
   param wall: length = 1 "Tube wall"
-  param pin_x: length = 224.6204 "Locating holes, from the middle"
+  param pin_x: length = 211.9349 "Locating holes, from the middle"
   // The tube, as bought
   sketch ring on yz { tube = circle(d: od) - circle(d: od - 2 * wall) }
   body = extrude(ring, len, both: true)

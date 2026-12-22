@@ -10,12 +10,12 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "dybfiqj2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m 1w0wq ughf3 0.446 227000000 20.3 224.6 -170 -193.3,s08n2,skaq5,sui57,t3b50 3vqc6 fq42k 0.0788 101000 224.6 224.7 -170 0,talwn,yar7p,yn7b3,yvlsk,z1rmq",
+  "others": "d6dlmd32166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m h2w1l gvmg6 0.446 228000000 26.4 211.9 -170 -182.9,s08n2,skaq5,so56d,sui57,t3b50 jfmn8 fq42k 0.0785 102000 211.9 211.9 -170 0,talwn,yar7p,yn7b3,yvlsk,z1rmq",
   "touchedWhenRun": [1,1]
  },
  "partBox": [
-  [-8.5,-35.26,-36.74],
-  [38.58,9.7,2.6]
+  [-8.5,-36.6,-35.4],
+  [38.41,9.7,2.6]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -24,8 +24,8 @@
   {
    "name": "Leg",
    "faces": [
-    "leg_bore hole [-0.62,0.54,0.57] from [5.07,-33.41,-34.94] to [36.84,-3.27,-4.05] 0t7z-lpm3-157-@kuy5",
-    "leg_bore flat [0.62,-0.54,-0.57] from [5.07,-16.15,-16.58] to [17.11,-3.27,-4.05] 0t7z-lpm3-114-@dfk2"
+    "leg_bore hole [-0.61,0.57,0.54] from [4.95,-34.8,-33.55] to [36.68,-3.96,-3.31] 0t7z-lpm3-157-@kuy5",
+    "leg_bore flat [0.61,-0.57,-0.54] from [4.95,-16.51,-16.15] to [17.02,-3.96,-3.31] 0t7z-lpm3-114-@dfk2"
    ]
   }
  ],
@@ -33,9 +33,9 @@
   {
    "name": "Rail",
    "faces": [
-    "rail_seat concave [0,1,0] from [-5.15,-14.99,-5.15] to [5.15,9.7,2.32] 0t7z-lpm3-180-@s1uo"
+    "rail_seat concave [0,1,0] from [-5.15,-15.6,-5.15] to [5.15,9.7,2.32] 0t7z-lpm3-178-@s1uo"
    ],
-   "newtons": [70.9,-62,-30.2],
+   "newtons": [84.2,-78.4,-30.2],
    "supports": false
   }
  ]

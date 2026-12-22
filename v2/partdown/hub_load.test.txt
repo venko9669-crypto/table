@@ -10,11 +10,11 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "dybfiqj2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m 6e9zu bpenw 0.446 227000000 20.3 0 0 -0.1,s08n2,skaq5,sui57,t3b50 70jkt 7sonu 0.0788 101000 224.6 0.1 0 193.2,talwn,yar7p,yvlsk,z1rmq"
+  "others": "d6dlmd32166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m nzrra bpenw 0.446 228000000 26.4 0 0 -10.8,s08n2,skaq5,so56d,sui57,t3b50 vyn6v 7sonu 0.0785 102000 211.9 0 0 172.1,talwn,yar7p,yvlsk,z1rmq"
  },
  "partBox": [
-  [-12.5,-15.26,-17],
-  [12.5,15.26,17]
+  [-12.5,-15.6,-17],
+  [12.5,15.6,17]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -23,7 +23,7 @@
   {
    "name": "Other bolt",
    "faces": [
-    "hole_b hole [0.66,0.75,0] from [-9.99,-10.89,-6.1] to [9.99,10.89,-0.9] 0t7z-lpm3-91-@1j1y"
+    "hole_b hole [0.68,0.73,0] from [-10.22,-10.7,-6.1] to [10.21,10.7,-0.9] 0t7z-lpm3-91-@1j1y"
    ]
   }
  ],
@@ -31,9 +31,9 @@
   {
    "name": "One pair of legs",
    "faces": [
-    "hole_a hole [0.55,-0.84,0] from [-8.83,-11.64,0.9] to [8.83,11.64,6.1] 0t7z-lpm3-97-@jzkj"
+    "hole_a hole [0.57,-0.82,0] from [-9.05,-11.53,0.9] to [9.06,11.53,6.1] 0t7z-lpm3-95-@jzkj"
    ],
-   "torque_Nmm": [0,0,3769],
+   "torque_Nmm": [0,0,4600],
    "supports": false
   }
  ]

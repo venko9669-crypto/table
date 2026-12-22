@@ -8,9 +8,10 @@ part "Leg" {
   // rough: the tube's wall is a guess, so measure yours
   param wall: length = 1.5 "Tube wall"
   // The thick tube, uncut
-  sketch ring on xy { tube = circle(d: od) - circle(d: od - 2 * wall) }
-  body = extrude(ring, len, both: true)
-  // The pivot, straight through the middle
+  param up: length = 305 "Pivot to the top end"
+  sketch ring on xy(up - len) { tube = circle(d: od) - circle(d: od - 2 * wall) }
+  body = extrude(ring, len)
+  // why: above the middle, so the feet stand wider than the rails and the table is harder to tip
   sketch pivot on xz { dot = circle(d: 5.2) }
   pivot_hole = cut(pivot)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

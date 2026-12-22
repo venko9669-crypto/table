@@ -6,7 +6,7 @@ from shapely.ops import unary_union
 from shapely import affinity as af
 E=20.0
 def core(e=E,dz=3.5,fit=9.8,G=None):
-    a,zc,Rt,X=solve(e,170,40,dz,400,325,16); G=G or legs(e,X,170,zc,dz)
+    a,zc,Rt,X=solve(e,170,80,dz,400,305,16); G=G or legs(e,X,170,zc,dz)
     P=[g['P'][:2] for g in G]
     s=[Point(p).buffer(fit) for p in P]
     for g in G:   # bolt heads/nuts sit outside each leg

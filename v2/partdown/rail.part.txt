@@ -2,12 +2,18 @@ partdown 2
 part "Rail" {
   material "6063-T5" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 145 MPa)
   color "#8b929b"
-  made by saw
+  made by saw then drill
   param len: length = 516 "Length"
   param od: length = 10 "Outside diameter"
   param wall: length = 1 "Tube wall"
   // Cut from one of the spare slat tubes
   sketch ring on xz { tube = circle(d: od) - circle(d: od - 2 * wall) }
   body = extrude(ring, len, both: true)
+  // why: sideways through the middle of its height, where bending barely stresses the tube
+  sketch pins on yz {
+    near_hole = circle(d: 4, center: [190, 0])
+    far_hole = circle(d: 4, center: [-190, 0])
+  }
+  pin_holes = cut(pins)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
