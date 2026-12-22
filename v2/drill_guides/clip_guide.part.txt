@@ -1,0 +1,21 @@
+partdown 2
+part "Clip drill guide" {
+  material "PETG"
+  color "#3f7fae"
+  made by print(walls: 4, infill: 20)
+
+  param bit_d: length = 4 "Drill bit"
+  param fit: length = 0.4 "Room around the clip"
+  // Drawn with x along the drill, as the clip is on the rail
+  sketch outside on yz(-3) { shape = rect(32, 21.5 + fit + 8, center: [0, 2.75], corner: 3) }
+  body = extrude(outside, 30)
+  sketch pocket_plan on yz(7.2) { pocket_shape = rect(20 + fit, 21.5 + fit, center: [0, 2.75]) }
+  pocket = cut(pocket_plan, depth: 20)
+  // The rail lies off center, so the guide only fits the right way round
+  sketch rail_plan on yz(5.3) { rail_way = rect(60, 10.6) }
+  rail_slot = cut(rail_plan, depth: 20)
+  sketch bit_plan on yz(-10) { bit_shape = circle(d: bit_d + 0.3) }
+  bit_guide = cut(bit_plan)
+  frame print_bed = place(origin: [27, 0, 0], z: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
