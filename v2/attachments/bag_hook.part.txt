@@ -1,0 +1,27 @@
+partdown 2
+part "Bag hook" {
+  material "PETG"
+  color "#3f7fae"
+  made by print(walls: 5, infill: 60)
+  param slat_d: length = 10 "Slat diameter"
+  param wall: length = 3.2 "Wall of the clip"
+  param mouth: length = 9 "Mouth that snaps over the slat"
+  param width: length = 16 "Width"
+  param bar: length = 6 "Thickness of the hook"
+  let hold = slat_d + 0.3
+  // Drawn from the side: the slat runs through [0, 0], the outside of the table is on the left
+  sketch side_view on yz {
+    ring = circle(d: hold + 2 * wall)
+    // why: the hook's lowest point is right under the slat, so a load doesn't turn the clip
+    hook = stroke([0, -6.5], spline([[6, -13], [11, -22], [11, -33]]), arc([-12, -33], through: [-0.5, -44.5]), line([-15, -25]), width: bar)
+    knob = circle(d: 8, center: [-15, -25])
+    slat_hole = circle(d: hold)
+    // Opens toward the table, so it snaps on from the outside
+    opening = polygon([[0, -mouth / 2], [3, -mouth / 2], [9, -mouth / 2 - 5], [9, mouth / 2 + 5], [3, mouth / 2], [0, mouth / 2]])
+    raw = ring + hook + knob
+    profile = round(raw, 1.5) - slat_hole - opening
+  }
+  body = extrude(side_view, width, both: true)
+  frame print_bed = place(origin: [8, 0, 0], z: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

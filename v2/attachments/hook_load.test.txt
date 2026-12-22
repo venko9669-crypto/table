@@ -1,0 +1,40 @@
+{
+ "title": "2 kg on a hook",
+ "format": "2.118",
+ "target": 3,
+ "body": "bag_hooks[0]",
+ "dependsOn": [
+  "slats"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "diirt8v2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m,s08n2 o3u4l khh86 1.28 1630000 125 120 250.1 0,skaq5,so56d,sui57,t3b50,talwn,yar7p,ydyx4,yn7b3,yvlsk,z1rmq",
+  "touchedWhenRun": [1,0]
+ },
+ "partBox": [
+  [-8,-19,-47.5],
+  [8,14.88,8.35]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 28800,
+ "clamps": [
+  {
+   "name": "Slat",
+   "faces": [
+    "body hole [1,0,0] from [-8,-5.15,-5.15] to [8,2.5,5.15] 0t7z-lpm3-208-@gymo"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bag",
+   "faces": [
+    "body concave [1,0,0] from [-8,-9,-41.5] to [8,8,-33] 0t7z-qwem-157-krgv-o22u-@ksxb"
+   ],
+   "newtons": [0,0,-19.6],
+   "supports": false
+  }
+ ]
+}
