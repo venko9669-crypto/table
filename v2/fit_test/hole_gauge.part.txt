@@ -1,0 +1,17 @@
+partdown 2
+part "Hole gauge" {
+  material "PETG"
+  color "#3f7fae"
+  made by print(walls: 4, infill: 40)
+  // The same holes, printed lying down as in the real parts: hub bolt, slat drill guide, leg drill guide
+  sketch side on xz { plate = rect(58, 23, center: [0, 11.5], corner: 2) }
+  body = extrude(side, 10)
+  sketch holes_plan on xz {
+    bolt = circle(d: 5.2, center: [-22, 11.5])
+    slat = circle(d: 10.4, center: [-7, 11.5])
+    leg = circle(d: 15.4, center: [14.5, 11.5])
+  }
+  bores = cut(holes_plan)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
