@@ -1,0 +1,26 @@
+partdown 2
+part "End cap" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param slat_d: length = 10 "Slat diameter"
+  param grip: length = 0.1 "Squeeze on the slat"
+  let flush = slat_d / 2 - 0.4
+  // Closes the one slat end that no link reaches
+  sketch plan on yz(6.4) {
+    ring_a = circle(d: slat_d + 4)
+    under_a = rect(40, 20, center: [0, flush - 10])
+    shape = ring_a & under_a
+  }
+  cap = extrude(plan, 7.6)
+  sketch grip_plan on yz(12.4) {
+    tight = circle(d: slat_d - grip)
+    blunt_b = rect(7.2, 6, center: [0, flush])
+    held = tight + blunt_b
+  }
+  grip_bore = cut(grip_plan, depth: 8)
+  frame print_bed = place(origin: [14, 0, 0], z: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

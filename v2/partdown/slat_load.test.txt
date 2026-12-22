@@ -1,0 +1,56 @@
+{
+ "title": "4 kg on one slat",
+ "format": "2.118",
+ "target": 1.4,
+ "maxDeflection_mm": 8,
+ "body": "slats[10]",
+ "dependsOn": [
+  "rails"
+ ],
+ "partMaterial": "6063-T5",
+ "partMade": {
+  "formedBy": "Bought",
+  "mark": 3637985209,
+  "figuresMark": 459965472,
+  "yieldWhenRun": 145,
+  "others": "dqg7jy82166136261:597sg,99d1w,agxl3,ezkw0,gzcab,ow00m,s08n2,skaq5,sui57,t3b50 ckkue 30jqb 0.0745 96500 224.6 0.1 30 -10,talwn,yar7p,yn7b3,yvlsk,z1rmq",
+  "touchedWhenRun": [0,1,1]
+ },
+ "partBox": [
+  [-350,-5,-5],
+  [350,5,5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Mug or elbow",
+   "faces": [
+    "body convex [1,0,0] from [-350,-5,-5] to [350,5,5] 0t7z-lpm3-313-@w6ot"
+   ],
+   "between": {
+    "x": [-20,20]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Left rail",
+   "faces": [
+    "body convex [1,0,0] from [-350,-5,-5] to [350,5,5] 0t7z-lpm3-313-@w6ot"
+   ],
+   "spot": [-224.62,0,-4.95],
+   "newtons": [0,0,19.6],
+   "supports": false
+  },
+  {
+   "name": "Right rail",
+   "faces": [
+    "body convex [1,0,0] from [-350,-5,-5] to [350,5,5] 0t7z-lpm3-313-@w6ot"
+   ],
+   "spot": [224.62,0.01,-4.91],
+   "newtons": [0,0,19.6],
+   "supports": false
+  }
+ ]
+}

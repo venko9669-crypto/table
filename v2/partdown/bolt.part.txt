@@ -1,0 +1,15 @@
+partdown 2
+part "Pivot bolt" {
+  material "304 stainless"
+  bought
+  color "#9aa0a6"
+  designation "ISO 7380 M5 x 60"
+  param grip: length = 55.0 "Between head and nut"
+  // The bolt's middle is at the origin
+  sketch shank_plan on xy(-32.5) { shank_shape = circle(d: 5) }
+  shank = extrude(shank_plan, 61.0)
+  sketch head_plan on xy(27.5) { head_shape = circle(d: 9.5) }
+  head = extrude(head_plan, 2.75)
+  head_round = fillet(edges(head.top), 1.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

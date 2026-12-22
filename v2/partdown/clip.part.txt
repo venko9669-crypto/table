@@ -1,0 +1,26 @@
+partdown 2
+part "Top clip" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param rail_d: length = 10 "Rail diameter"
+  param lip: length = 9.2 "Mouth that the slat snaps through"
+  // Slides onto the rail, then grips the slat that crosses it
+  sketch plan on xy(-8) { outline = rect(14, 20, corner: 3) }
+  block = extrude(plan, 21.5)
+  sketch rail_plan on xz { rail_shape = circle(d: rail_d + 0.3) }
+  rail_bore = cut(rail_plan)
+  // The slat rests on the rail itself, 10 above the rail's axis
+  sketch slat_plan on yz {
+    bed = circle(d: rail_d + 0.2, center: [0, rail_d])
+    mouth = rect(lip, 10, center: [0, rail_d + 5])
+    lead = polygon([[-lip / 2, rail_d + 2.2], [lip / 2, rail_d + 2.2], [lip / 2 + 3, rail_d + 5.2], [-lip / 2 - 3, rail_d + 5.2]])
+    slat_shape = bed + mouth + lead
+  }
+  slat_seat = cut(slat_plan)
+  foot_edge = chamfer(edges(block.bottom, block.sides), 0.6)
+  frame print_bed = place(block.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,58 @@
+partdown 2
+part "Chain link" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 4, infill: 90)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pitch: length = 20 "Slat to slat"
+  param slat_d: length = 10 "Slat diameter"
+  param wall: length = 2 "Wall around a slat"
+  param ply: length = 6 "Width of each eye"
+  param play: length = 0.4 "Gap between eyes"
+  param grip: length = 0.1 "Squeeze on the slat"
+  let lobe = slat_d + 2 * wall
+  let flush = slat_d / 2 - 0.4
+  let arm = pitch - lobe / 2 - 0.5
+  let low = lobe / 2 - 2.4
+
+  // The inner eye turns freely on its slat. Its flat top sits just under the slats' tops
+  sketch inner_plan on yz {
+    ring_a = circle(d: lobe)
+    arm_a = rect(arm, flush + low, center: [arm / 2, (flush - low) / 2])
+    under_a = rect(80, 20, center: [0, flush - 10])
+    inner_raw = (ring_a + arm_a) & under_a
+    inner_shape = round(inner_raw, 1.2)
+  }
+  inner_eye = extrude(inner_plan, ply)
+  // The outer eye grips the next slat and closes over its cut end
+  sketch outer_plan on yz(ply + play) {
+    ring_b = circle(d: lobe, center: [pitch, 0])
+    arm_b = rect(arm, flush + low, center: [pitch - arm / 2, (flush - low) / 2])
+    under_b = rect(90, 20, center: [0, flush - 10])
+    outer_raw = (ring_b + arm_b) & under_b
+    outer_shape = round(outer_raw, 1.2)
+  }
+  outer_eye = extrude(outer_plan, ply + 1.6)
+  // Joins the two eyes, clear of the neighbors on both sides
+  sketch waist_plan on yz {
+    waist_shape = rect(pitch - lobe - 1, flush + low, center: [pitch / 2, (flush - low) / 2])
+  }
+  waist = extrude(waist_plan, 2 * ply + play + 1.6)
+  // Running fit: the inner eye must turn when the top rolls
+  sketch free_plan on yz(ply + 1) {
+    turning = circle(d: slat_d + 0.5)
+    blunt_a = rect(7.2, 6, center: [0, flush])
+    free = turning + blunt_a
+  }
+  free_bore = cut(free_plan, depth: ply + 2)
+  // The open slit at the top lets this eye spring, so it grips on any printer
+  sketch grip_plan on yz(2 * ply + play) {
+    tight = circle(d: slat_d - grip, center: [pitch, 0])
+    blunt_b = rect(7.2, 6, center: [pitch, flush])
+    held = tight + blunt_b
+  }
+  grip_bore = cut(grip_plan, depth: ply + play / 2)
+  frame print_bed = place(origin: [7, 10, flush], z: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

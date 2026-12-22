@@ -1,0 +1,42 @@
+{
+ "title": "Rail seat B at 10 kg",
+ "format": "2.118",
+ "target": 2,
+ "body": "seats_b[0]",
+ "dependsOn": [
+  "legs",
+  "rails"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dqg7jy82166136261:597sg,99d1w,agxl3,ezkw0,gzcab,ow00m 1w0wq ughf3 0.446 227000000 20.3 224.6 -170 -193.3,s08n2,skaq5,sui57,t3b50 h7cyu fq42k 0.0745 96500 224.6 224.7 -170 0,talwn,yar7p,yn7b3,yvlsk,z1rmq",
+  "touchedWhenRun": [1,1]
+ },
+ "partBox": [
+  [-8.5,-35.26,-36.74],
+  [38.58,8.29,2.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 28800,
+ "clamps": [
+  {
+   "name": "Leg",
+   "faces": [
+    "leg_bore hole [-0.62,0.54,0.57] from [5.07,-33.41,-34.94] to [36.84,-3.27,-4.05] 0t7z-lpm3-157-@kuy5",
+    "leg_bore flat [0.62,-0.54,-0.57] from [5.07,-16.15,-16.58] to [17.11,-3.27,-4.05] 0t7z-lpm3-114-@dfk2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rail",
+   "faces": [
+    "rail_seat hole [0,1,0] from [-5.15,-15,-5.15] to [5.15,8.04,2.32] 0t7z-lpm3-168-@s1uo"
+   ],
+   "newtons": [70.9,-62,-30.2],
+   "supports": false
+  }
+ ]
+}

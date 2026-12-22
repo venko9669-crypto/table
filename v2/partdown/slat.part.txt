@@ -1,0 +1,14 @@
+partdown 2
+part "Slat" {
+  material "6063-T5" (density: 2700 kg/m3, modulus: 69 GPa, yield: 145 MPa)
+  bought
+  color "#cfd2d6"
+  param len: length = 700 "Length"
+  param od: length = 10 "Outside diameter"
+  // rough: the tube's wall is a guess, so measure yours
+  param wall: length = 1 "Tube wall"
+  // The tube, as bought
+  sketch ring on yz { tube = circle(d: od) - circle(d: od - 2 * wall) }
+  body = extrude(ring, len, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+{
+ "title": "Table hung by an edge",
+ "format": "2.118",
+ "target": 3,
+ "body": "links[0]",
+ "dependsOn": [],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dqg7jy82166136261:597sg,99d1w,agxl3,ezkw0,gzcab,ow00m,s08n2,skaq5,sui57,t3b50,talwn,yar7p,yn7b3,yvlsk,z1rmq"
+ },
+ "partBox": [
+  [0,-7,-7],
+  [14,27,4.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "clamps": [
+  {
+   "name": "One slat",
+   "faces": [
+    "free_bore hole [-1,0,0] from [0,-5.25,-5.25] to [6,5.25,3.82] 0t7z-lpm3-158-@5xdm"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Next slat",
+   "faces": [
+    "grip_bore hole [-1,0,0] from [6.4,15.05,-4.95] to [12.4,24.95,3.4] 0t7z-lpm3-167-@9ulv"
+   ],
+   "newtons": [0,25,0],
+   "supports": false
+  }
+ ]
+}

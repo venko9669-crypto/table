@@ -1,0 +1,10 @@
+partdown 2
+part "Lock nut" {
+  material "304 stainless"
+  bought
+  color "#9aa0a6"
+  designation "ISO 10511 M5"
+  sketch plan on xy { outline = ngon(6, across: 8) - circle(d: 5) }
+  nut = extrude(plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

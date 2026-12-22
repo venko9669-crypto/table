@@ -1,0 +1,39 @@
+partdown 2
+part "Rail seat B" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param leg_d: length = 15 "Leg diameter"
+  param rail_d: length = 10 "Rail diameter"
+  param wall: length = 2.2 "Wall around the leg"
+  param mouth: length = 9.2 "Mouth that the rail snaps through"
+  param stop: length = 17.9951 "Leg end to rail axis"
+  param grip_len: length = 32 "Depth of the leg socket"
+  // why: the leg's axis passes through the rail's axis, so load never twists the rail
+  frame leg_line = place(origin: [0, 0, 0], z: [0.6165, -0.5395, -0.5735], x: [0, 1, 0])
+
+  // The cradle that the rail drops into
+  sketch cradle_plan on xz { round_back = circle(d: rail_d + 7) }
+  cradle = extrude(cradle_plan, 16, both: true)
+  // The socket that stays on the leg
+  sketch socket_plan on leg_line { outside = circle(d: leg_d + 0.3 + 2 * wall) }
+  socket = extrude(socket_plan, stop + grip_len)
+  // Open the cradle upward
+  open_top = cut(above: xy(2.6))
+  sketch rail_plan on xz {
+    rail_shape = circle(d: rail_d + 0.3)
+    entry = rect(mouth, 20, center: [0, 10])
+    rail_way = rail_shape + entry
+  }
+  rail_seat = cut(rail_plan)
+  frame leg_mouth = place(origin: [30.8209, -26.973, -28.6712], z: [0.6165, -0.5395, -0.5735], x: [0, 1, 0])
+  sketch bore_plan on leg_mouth { inside = circle(d: leg_d + 0.3) }
+  leg_bore = cut(bore_plan, depth: grip_len)
+  // The pin in the rail drops in here and keeps the rail from sliding
+  sketch pin_plan on xy { pin_shape = circle(d: 4.6) }
+  pin_pocket = cut(pin_plan, depth: 12)
+  frame print_bed = place(origin: [0, 0, 2.6], z: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

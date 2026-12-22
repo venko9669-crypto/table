@@ -1,0 +1,20 @@
+partdown 2
+part "Rail" {
+  material "6063-T5" (density: 2700 kg/m3, modulus: 69 GPa, yield: 145 MPa)
+  color "#8b929b"
+  made by saw then drill
+  param len: length = 490 "Length"
+  param od: length = 10 "Outside diameter"
+  param wall: length = 1 "Tube wall"
+  param pin_y: length = 170 "Pins, from the middle"
+  // Cut from one of the spare slat tubes
+  sketch ring on xz { tube = circle(d: od) - circle(d: od - 2 * wall) }
+  body = extrude(ring, len, both: true)
+  // Straight through, for the steel pins
+  sketch pins on xy {
+    near_hole = circle(d: 4, center: [0, pin_y])
+    far_hole = circle(d: 4, center: [0, -pin_y])
+  }
+  pin_holes = cut(pins)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

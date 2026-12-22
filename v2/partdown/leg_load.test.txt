@@ -1,0 +1,55 @@
+{
+ "title": "Leg at 10 kg",
+ "format": "2.118",
+ "target": 2,
+ "body": "legs[0]",
+ "dependsOn": [
+  "legs",
+  "hub",
+  "rails"
+ ],
+ "partMaterial": "6063-T5",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 459965472,
+  "yieldWhenRun": 145,
+  "others": "dqg7jy82166136261:597sg,99d1w,agxl3,ezkw0,gzcab,ow00m a1hu2 036yy 0 0 18.8 3.9 -26.7 -2.7,s08n2,skaq5,sui57,t3b50 jfcxw 6zxco 0.0745 31600000 224.6 -157.2 -20 106.2,talwn,yar7p,yn7b3 8hra0 ri4hc 0.0214 96900 0 2.9 -20 -2,yvlsk,z1rmq",
+  "touchedWhenRun": [0.5,0,0]
+ },
+ "partBox": [
+  [-7.5,-7.5,-325],
+  [7.5,7.5,325]
+ ],
+ "partUp": [-0.829,0,0.56],
+ "down": [0.83,0,-0.56],
+ "clamps": [
+  {
+   "name": "Pivot bolt",
+   "faces": [
+    "pivot_hole hole [0,1,0] from [-2.59,5.41,-2.59] to [2.59,7.5,2.59] 0t7z-o4ff-95-j0bz-@olsw",
+    "pivot_hole hole [0,1,0] from [-2.59,-7.5,-2.59] to [2.59,-5.41,2.59] 0t7z-m3x4-95-j0bz-@olsw"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Floor",
+   "faces": [
+    "body flat [0,0,-1] from [-7.5,-7.5,-325] to [7.5,7.5,-325] 0t7z-lpm3-28-@rkz7"
+   ],
+   "through": [0,0,-375.84],
+   "newtons": [-25,0,16.88],
+   "supports": false
+  },
+  {
+   "name": "Tabletop",
+   "faces": [
+    "body flat [0,0,1] from [-7.5,-7.5,325] to [7.5,7.5,325] 0t7z-lpm3-28-@c1ly"
+   ],
+   "through": [0,0,339.03],
+   "newtons": [-27.72,0,-94.96],
+   "supports": false
+  }
+ ]
+}
