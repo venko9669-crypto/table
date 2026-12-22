@@ -33,3 +33,16 @@ wr('link_load',{"title":"Table hung by an edge","format":"2.0","target":3,"body"
 wr('rail_load',{"title":"4 kg on an end slat","format":"2.0","target":2,"body":"rails[0]","down":[0,0,-1],"maxDeflection_mm":4,
  "clamps":[{"name":"Between the legs","faces":[[0,0,-5]],"between":{"y":[-170,170]}}],
  "forces":[{"name":"End slat","spot":[0,250,5],"newtons":[0,0,"-4 kg"]}],"dependsOn":["seats_a","seats_b"]})
+# middle joint: opposite legs push the bolt's two ends opposite ways, H each, 20 mm from the centre
+n=G[0]['n']; hz=G[1]['n']
+wr('hub_load',{"title":"Hub block at 10 kg","format":"2.0","target":3,"body":"hub","down":[0,0,-1],"seconds":"8 h",
+ "clamps":[{"name":"Other bolt","faces":[[round(hz[0]*5,3),round(hz[1]*5,3),-3.5+2.6]]}],
+ "forces":[{"name":"One pair of legs","faces":[[round(n[0]*5,3),round(n[1]*5,3),3.5+2.6]],"torque_Nmm":[0,0,round(2*20*H)],"supports":False}],
+ "dependsOn":["legs","rails"]})
+wr('bolt_load',{"title":"Pivot bolt at 10 kg","format":"2.0","target":2,"body":"bolts[0]","down":[0,0,0],
+ "material":{"name":"Stainless A2-70","E_MPa":193000,"poisson":0.29,"yield_MPa":450,"density":0.008},
+ "allowances":[{"name":"at the thread root","strength":0.52}],
+ "clamps":[{"name":"Inside the hub","faces":[[2.5,0,0]],"between":{"z":[-12,12]}}],
+ "forces":[{"name":"Leg","spot":[2.5,0,20],"newtons":[round(H,1),0,0],"supports":False},{"name":"Opposite leg","spot":[-2.5,0,-20],"newtons":[-round(H,1),0,0],"supports":False}],
+ "dependsOn":["legs","hub"]})
+print('push per leg on the hub %.0f N, floor %.0f N'%(H,W))

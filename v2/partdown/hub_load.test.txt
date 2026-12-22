@@ -1,0 +1,40 @@
+{
+ "title": "Hub block at 10 kg",
+ "format": "2.118",
+ "target": 3,
+ "body": "hub",
+ "dependsOn": [
+  "legs",
+  "rails"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dvaqc722166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m 6e9zu bpenw 0.446 227000000 20.3 0 0 -0.1,s08n2,skaq5,sui57,t3b50 70jkt 7sonu 0.0788 101000 224.6 0.1 0 193.2,talwn,yar7p,yvlsk,z1rmq"
+ },
+ "partBox": [
+  [-12.5,-15.26,-17],
+  [12.5,15.26,17]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 28800,
+ "clamps": [
+  {
+   "name": "Other bolt",
+   "faces": [
+    "hole_b hole [0.66,0.75,0] from [-9.99,-10.89,-6.1] to [9.99,10.89,-0.9] 0t7z-lpm3-91-@1j1y"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "One pair of legs",
+   "faces": [
+    "hole_a hole [0.55,-0.84,0] from [-8.83,-11.64,0.9] to [8.83,11.64,6.1] 0t7z-lpm3-97-@jzkj"
+   ],
+   "torque_Nmm": [0,0,3769],
+   "supports": false
+  }
+ ]
+}

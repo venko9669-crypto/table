@@ -37,6 +37,8 @@ Assumes aluminum 6063-T5, 1 mm walls on the thin tubes and 1.5 mm on the legs.
 
 - 10 kg spread over the top: safety factor 2.65 in the legs, 3.4 in the rail seats.
 - The end slat, 4 kg over one rail: safety factor 2.04 in the rail.
+- Middle joint at 10 kg: safety factor 3.6 in the printed hub (4.9 if printed solid), 3.8 in the M5 bolts (stainless A2-70).
+  On uneven ground, when only two opposite legs carry, halve these and the leg figure.
 - One slat alone: 4 kg in the middle, safety factor 1.64.
 - The empty table starts to tip at about 5.5 to 6 kg pressed on a short edge.
 
