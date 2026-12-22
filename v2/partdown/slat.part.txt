@@ -1,6 +1,6 @@
 partdown 2
 part "Slat" {
-  material "6063-T5" (density: 2700 kg/m3, modulus: 69 GPa, yield: 145 MPa)
+  material "6063-T5" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 145 MPa)
   bought
   color "#cfd2d6"
   param len: length = 700 "Length"

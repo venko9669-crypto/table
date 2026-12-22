@@ -10,12 +10,12 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "dqg7jy82166136261:597sg,99d1w,agxl3,ezkw0,gzcab,ow00m dxly0 xayer 0.446 227000000 20.3 -224.6 -170 -193.3,s08n2,skaq5,sui57,t3b50 t2i05 fq42k 0.0745 96500 224.6 -224.5 -170 0,talwn,yar7p,yn7b3,yvlsk,z1rmq",
+  "others": "du4h49q2166136261:597sg,99d1w,agxl3,ezkw0,gzcab,li5lr,ow00m dxly0 xayer 0.446 227000000 20.3 -224.6 -170 -193.3,s08n2,skaq5,sui57,t3b50 v6um5 fq42k 0.0788 101000 224.6 -224.5 -170 0,talwn,yar7p,yn7b3,yvlsk,z1rmq",
   "touchedWhenRun": [1,1]
  },
  "partBox": [
-  [-39.06,-29.59,-33.92],
-  [8.5,8.43,2.6]
+  [-39.05,-29.59,-33.91],
+  [8.5,9.7,2.6]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -33,7 +33,7 @@
   {
    "name": "Rail",
    "faces": [
-    "rail_seat hole [0,1,0] from [-5.15,-13.65,-5.15] to [5.15,8.43,2.32] 0t7z-lpm3-168-@s1uo"
+    "rail_seat hole [0,1,0] from [-5.15,-13.65,-5.15] to [5.15,9.7,2.32] 0t7z-lpm3-184-@s1uo"
    ],
    "newtons": [-79,-51.4,-30.2],
    "supports": false

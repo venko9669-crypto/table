@@ -7,11 +7,12 @@ part "Top clip" {
 
   param rail_d: length = 10 "Rail diameter"
   param lip: length = 9.2 "Mouth that the slat snaps through"
-  // Slides onto the rail, then grips the slat that crosses it
+  // Glued over the rail's end, it grips the outermost slat
   sketch plan on xy(-8) { outline = rect(14, 20, corner: 3) }
   block = extrude(plan, 21.5)
-  sketch rail_plan on xz { rail_shape = circle(d: rail_d + 0.3) }
-  rail_bore = cut(rail_plan)
+  // why: the closed end covers the rail's cut edge, right under the last slat
+  sketch rail_plan on xz(10) { rail_shape = circle(d: rail_d + 0.3) }
+  rail_bore = cut(rail_plan, depth: 18)
   // The slat rests on the rail itself, 10 above the rail's axis
   sketch slat_plan on yz {
     bed = circle(d: rail_d + 0.2, center: [0, rail_d])

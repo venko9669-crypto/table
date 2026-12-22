@@ -26,9 +26,11 @@ for j in range(26):
     o=T(0,y,410)
     a=angs[j] if j<25 else angs[24]
     k=B@M((pts[j][0],pts[j][1],-SH),(0,0,-1),(cos(a),sin(a),0),(sin(a),-cos(a),0))
-    tie=j in(4,21)
+    tie=j in(3,22)
     # slats keep the turn of the link that grips them; tie holes face down when open
     add(f's{j+1}','slat_tie' if tie else 'slat',o,k)
+    if tie:
+        for q,sx in enumerate((1,-1)): add(f'pin{j}_{q}','pin',o@T(sx*X,0,0),k@T(sx*X,0,0))
     if j<25:
         add(f'r{j+1}','link',o@T(XL,0,0),k@T(XL,0,0))
         add(f'l{j+1}','link',o@T(-XL,20,0)@RZ,k@T(-XL,20,0)@RZ)
@@ -53,8 +55,9 @@ for q,sx in enumerate((1,-1)):
     o=T(sx*X,0,400); uu=np.array([u[0]*sx,u[1]*sx,0]); zb=np.array([0,0,1.])
     k=B@M((uu[0]*RAILR,uu[1]*RAILR,0),np.cross(zb,-uu),zb,-uu)
     add(f'rail{q+1}','rail',o,k)
-    for h,yy in enumerate((230,-230)): add(f'clip{2*q+h+1}','clip',o@T(0,yy,0),k@T(0,yy,0))
-    for h,yy in enumerate((Y,-Y)): add(f'pin{2*q+h+1}','pin',o@T(0,yy,0),k@T(0,yy,0))
+    for h,yy in enumerate((250,-250)): add(f'clip{2*q+h+1}','clip',o@T(0,yy,0)@(RZ if h else np.eye(4)),k@T(0,yy,0)@(RZ if h else np.eye(4)))
+
+    for h,yy in enumerate((190,-190)): add(f'tclip{2*q+h+1}','tie_clip',o@T(0,yy,0),k@T(0,yy,0))
 pl=lambda m:f'place(origin: {V(m[:3,3])}, z: {V6(m[:3,2])}, x: {V6(m[:3,0])})'
 def V6(v): return '['+', '.join(('%.7f'%c).rstrip('0').rstrip('.') if abs(c)>1e-7 else '0' for c in v)+']'
 def pl2(a,b):
@@ -64,7 +67,7 @@ def pl2(a,b):
 from collections import defaultdict
 by=defaultdict(list)
 for it in items: by[it[1]].append(it)
-names=dict(slat='slats',slat_tie='tie_slats',link='links',end_cap='caps',leg='legs',corner_a='seats_a',corner_b='seats_b',foot_a='feet_a',foot_b='feet_b',hub='hub',bolt='bolts',nut='nuts',rail='rails',clip='clips',pin='pins')
+names=dict(slat='slats',slat_tie='tie_slats',link='links',end_cap='caps',leg='legs',corner_a='seats_a',corner_b='seats_b',foot_a='feet_a',foot_b='feet_b',hub='hub',bolt='bolts',nut='nuts',rail='rails',clip='clips',tie_clip='tie_clips',pin='pins')
 def write(fn,state,title):
     out=f'partdown 2\nassembly "{title}" {{\n'
     if state is None: out+='  param packed: count = 0 in 0..1 "Rolled up: 0 no, 1 yes"\n'

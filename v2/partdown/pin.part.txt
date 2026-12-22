@@ -3,10 +3,10 @@ part "Locating pin" {
   material "304 stainless"
   bought
   color "#9aa0a6"
-  designation "ISO 2338 4 x 20"
-  // Glued into the rail, 4 out below for the seat and 6 out above for the slat
-  sketch disc on xy(-9) { outline = circle(d: 4) }
-  pin = extrude(disc, 20)
-  tips = chamfer(edges(pin.top + pin.bottom), 0.5)
+  designation "ISO 2338 4 x 18"
+  // Glued through a tie slat, standing 4 out on each side
+  sketch disc on xz(-9) { outline = circle(d: 4) }
+  pin = extrude(disc, 18)
+  tips = chamfer(edges(pin.start + pin.end), 0.5)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

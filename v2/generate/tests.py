@@ -30,3 +30,6 @@ wr('slat_load',{"title":"4 kg on one slat","format":"2.0","target":1.4,"body":"s
 wr('link_load',{"title":"Table hung by an edge","format":"2.0","target":3,"body":"links[0]","down":[0,0,-1],"seconds":60,
  "clamps":[{"name":"One slat","faces":[[3,-5.25,0]]}],
  "forces":[{"name":"Next slat","faces":[[9,24.95,0]],"newtons":[0,25,0],"supports":False}],"dependsOn":[]})
+wr('rail_load',{"title":"4 kg on an end slat","format":"2.0","target":2,"body":"rails[0]","down":[0,0,-1],"maxDeflection_mm":4,
+ "clamps":[{"name":"Between the legs","faces":[[0,0,-5]],"between":{"y":[-170,170]}}],
+ "forces":[{"name":"End slat","spot":[0,250,5],"newtons":[0,0,"-4 kg"]}],"dependsOn":["seats_a","seats_b"]})

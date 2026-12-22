@@ -16,7 +16,7 @@ part "Rail seat A" {
 
   // The cradle that the rail drops into
   sketch cradle_plan on xz { round_back = circle(d: rail_d + 7) }
-  cradle = extrude(cradle_plan, 16, both: true)
+  cradle = extrude(cradle_plan, 19.4, both: true)
   // The socket that stays on the leg
   sketch socket_plan on leg_line { outside = circle(d: leg_d + 0.3 + 2 * wall) }
   socket = extrude(socket_plan, stop + grip_len)
@@ -31,9 +31,6 @@ part "Rail seat A" {
   frame leg_mouth = place(origin: [-31.977, -20.8045, -25.7553], z: [-0.6947, -0.452, -0.5595], x: [0, 1, 0])
   sketch bore_plan on leg_mouth { inside = circle(d: leg_d + 0.3) }
   leg_bore = cut(bore_plan, depth: grip_len)
-  // The pin in the rail drops in here and keeps the rail from sliding
-  sketch pin_plan on xy { pin_shape = circle(d: 4.6) }
-  pin_pocket = cut(pin_plan, depth: 12)
   frame print_bed = place(origin: [0, 0, 2.6], z: [0, 0, 1])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

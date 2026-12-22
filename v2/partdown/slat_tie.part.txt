@@ -1,6 +1,6 @@
 partdown 2
 part "Tie slat" {
-  material "6063-T5" (density: 2700 kg/m3, modulus: 69 GPa, yield: 145 MPa)
+  material "6063-T5" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 145 MPa)
   color "#cfd2d6"
   made by drill
   param len: length = 700 "Length"
@@ -10,11 +10,11 @@ part "Tie slat" {
   // The tube, as bought
   sketch ring on yz { tube = circle(d: od) - circle(d: od - 2 * wall) }
   body = extrude(ring, len, both: true)
-  // Holes in the underside only, so nothing shows on top. The rails' pins locate here
-  sketch pins on xy {
-    near_hole = circle(d: 4.4, center: [pin_x, 0])
-    far_hole = circle(d: 4.4, center: [-pin_x, 0])
+  // why: drilled sideways through the middle of its height, where bending barely stresses the tube
+  sketch pins on xz {
+    near_hole = circle(d: 4, center: [pin_x, 0])
+    far_hole = circle(d: 4, center: [-pin_x, 0])
   }
-  locating_holes = cut(pins, depth: 6)
+  locating_holes = cut(pins)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

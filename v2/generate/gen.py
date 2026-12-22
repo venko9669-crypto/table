@@ -47,42 +47,35 @@ part "Tie slat" {{
   // The tube, as bought
   sketch ring on yz {{ tube = circle(d: od) - circle(d: od - 2 * wall) }}
   body = extrude(ring, len, both: true)
-  // Holes in the underside only, so nothing shows on top. The rails' pins locate here
-  sketch pins on xy {{
-    near_hole = circle(d: 4.4, center: [pin_x, 0])
-    far_hole = circle(d: 4.4, center: [-pin_x, 0])
+  // why: drilled sideways through the middle of its height, where bending barely stresses the tube
+  sketch pins on xz {{
+    near_hole = circle(d: 4, center: [pin_x, 0])
+    far_hole = circle(d: 4, center: [-pin_x, 0])
   }}
-  locating_holes = cut(pins, depth: 6)
+  locating_holes = cut(pins)
 {BASE}}}
 '''.replace('  bought\n','',1))
 open(f'{P}/rail.part.txt','w').write(f'''partdown 2
 part "Rail" {{
   {AL.replace("  bought"+chr(10),"")}  color "#8b929b"
-  made by saw then drill
-  param len: length = 490 "Length"
+  made by saw
+  param len: length = 516 "Length"
   param od: length = 10 "Outside diameter"
   param wall: length = 1 "Tube wall"
-  param pin_y: length = {Y} "Pins, from the middle"
   // Cut from one of the spare slat tubes
   sketch ring on xz {{ tube = circle(d: od) - circle(d: od - 2 * wall) }}
   body = extrude(ring, len, both: true)
-  // Straight through, for the steel pins
-  sketch pins on xy {{
-    near_hole = circle(d: 4, center: [0, pin_y])
-    far_hole = circle(d: 4, center: [0, -pin_y])
-  }}
-  pin_holes = cut(pins)
 {BASE}}}
 ''')
 w('pin.part',f'''part "Locating pin" {{
   material "304 stainless"
   bought
   color "#9aa0a6"
-  designation "ISO 2338 4 x 20"
-  // Glued into the rail, 4 out below for the seat and 6 out above for the slat
-  sketch disc on xy(-9) {{ outline = circle(d: 4) }}
-  pin = extrude(disc, 20)
-  tips = chamfer(edges(pin.top + pin.bottom), 0.5)
+  designation "ISO 2338 4 x 18"
+  // Glued through a tie slat, standing 4 out on each side
+  sketch disc on xz(-9) {{ outline = circle(d: 4) }}
+  pin = extrude(disc, 18)
+  tips = chamfer(edges(pin.start + pin.end), 0.5)
 {BASE}}}''')
 w('leg.part',f'''part "Leg" {{
   material "6063-T5" (density: 2700 kg/m3, modulus: 69 GPa, yield: 145 MPa)
@@ -207,11 +200,12 @@ w('clip.part',f'''part "Top clip" {{
   {PR%40}
   param rail_d: length = 10 "Rail diameter"
   param lip: length = 9.2 "Mouth that the slat snaps through"
-  // Slides onto the rail, then grips the slat that crosses it
+  // Glued over the rail's end, it grips the outermost slat
   sketch plan on xy(-8) {{ outline = rect(14, 20, corner: 3) }}
   block = extrude(plan, 21.5)
-  sketch rail_plan on xz {{ rail_shape = circle(d: rail_d + 0.3) }}
-  rail_bore = cut(rail_plan)
+  // why: the closed end covers the rail's cut edge, right under the last slat
+  sketch rail_plan on xz(10) {{ rail_shape = circle(d: rail_d + 0.3) }}
+  rail_bore = cut(rail_plan, depth: 18)
   // The slat rests on the rail itself, 10 above the rail's axis
   sketch slat_plan on yz {{
     bed = circle(d: rail_d + 0.2, center: [0, rail_d])
@@ -220,6 +214,33 @@ w('clip.part',f'''part "Top clip" {{
     slat_shape = bed + mouth + lead
   }}
   slat_seat = cut(slat_plan)
+  foot_edge = chamfer(edges(block.bottom, block.sides), 0.6)
+  frame print_bed = place(block.bottom, at: [0, 0])
+{BASE}}}''')
+w('tie_clip.part',f'''part "Tie clip" {{
+  {PR%60}
+  param rail_d: length = 10 "Rail diameter"
+  param lip: length = 9.2 "Mouth that the slat snaps through"
+  param pin_d: length = 4 "Pin through the slat"
+  // Glued to the rail right beside a leg seat, so the leg can't spread along the rail
+  sketch plan on xy(-8) {{ outline = rect(14, 20, corner: 3) }}
+  block = extrude(plan, 21.5)
+  sketch rail_plan on xz {{ rail_shape = circle(d: rail_d + 0.3) }}
+  rail_bore = cut(rail_plan)
+  sketch slat_plan on yz {{
+    bed = circle(d: rail_d + 0.2, center: [0, rail_d])
+    mouth = rect(lip, 10, center: [0, rail_d + 5])
+    lead = polygon([[-lip / 2, rail_d + 2.2], [lip / 2, rail_d + 2.2], [lip / 2 + 3, rail_d + 5.2], [-lip / 2 - 3, rail_d + 5.2]])
+    slat_shape = bed + mouth + lead
+  }}
+  slat_seat = cut(slat_plan)
+  // The slat's pin drops in here, which ties the two rails together
+  sketch pin_plan on xz {{
+    pin_bed = circle(d: pin_d + 0.4, center: [0, rail_d])
+    pin_way = rect(pin_d + 0.4, 10, center: [0, rail_d + 5])
+    pin_slot = pin_bed + pin_way
+  }}
+  pin_notch = cut(pin_plan)
   foot_edge = chamfer(edges(block.bottom, block.sides), 0.6)
   frame print_bed = place(block.bottom, at: [0, 0])
 {BASE}}}''')
@@ -239,7 +260,7 @@ for nm,g,lab in(('corner_a',G[0],'A'),('corner_b',G[1],'B')):
 
   // The cradle that the rail drops into
   sketch cradle_plan on xz {{ round_back = circle(d: rail_d + 7) }}
-  cradle = extrude(cradle_plan, 16, both: true)
+  cradle = extrude(cradle_plan, 19.4, both: true)
   // The socket that stays on the leg
   sketch socket_plan on leg_line {{ outside = circle(d: leg_d + 0.3 + 2 * wall) }}
   socket = extrude(socket_plan, stop + grip_len)
@@ -254,9 +275,6 @@ for nm,g,lab in(('corner_a',G[0],'A'),('corner_b',G[1],'B')):
   frame leg_mouth = place(origin: {V([c*(at+32) for c in d])}, z: {V(d)}, x: [0, 1, 0])
   sketch bore_plan on leg_mouth {{ inside = circle(d: leg_d + 0.3) }}
   leg_bore = cut(bore_plan, depth: grip_len)
-  // The pin in the rail drops in here and keeps the rail from sliding
-  sketch pin_plan on xy {{ pin_shape = circle(d: 4.6) }}
-  pin_pocket = cut(pin_plan, depth: 12)
   frame print_bed = place(origin: [0, 0, 2.6], z: [0, 0, 1])
 {BASE}}}''')
 for nm,g,lab in(('foot_a',G[0],'A'),('foot_b',G[1],'B')):

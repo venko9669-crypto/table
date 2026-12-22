@@ -17,7 +17,7 @@ def core(e=E,dz=3.5,fit=9.8,G=None):
     r=18.3; rails=[(u[0]*r,u[1]*r),(-u[0]*r,-u[1]*r)]
     for k in (1,-1):
         U=(u[0]*k,u[1]*k); t=(-U[1],U[0])
-        for lo,hi,h in ((-13.5,8,7),(-6,9.2,2)):
+        for lo,hi,h in ((-13.5,8,7),):
             s.append(Polygon([((r+m)*U[0]+t[0]*q,(r+m)*U[1]+t[1]*q) for m,q in((lo,-h),(hi,-h),(hi,h),(lo,h))]))
     return unary_union(s),P,rails,G,X,zc
 # link outline in chain axes: y along chain -> x here, z -> y ; top (+4.6..5) faces inward (left of travel)
