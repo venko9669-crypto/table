@@ -2,7 +2,7 @@ partdown 2
 part "Hub" {
   material "PETG"
   color "#e2703a"
-  made by print(walls: 4, infill: 60)
+  made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
   param tall: length = 34 "Height"

@@ -302,7 +302,7 @@ def cross(n1,n2):
     det=n1[0]*n2[1]-n1[1]*n2[0]; return ((ap*n2[1]-ap*n1[1])/det,(ap*n1[0]-ap*n2[0])/det)
 pts=[cross(ns[i],ns[(i+1)%4]) for i in range(4)]
 w('hub.part',f'''part "Hub" {{
-  {PR%60}
+  {PR%100}
   param tall: length = 34 "Height"
   param half_tall: length = 17 "Middle to top"
   param bolt_d: length = 5.2 "Bolt holes"
